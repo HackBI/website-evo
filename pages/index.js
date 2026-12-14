@@ -4,11 +4,16 @@ import {
     Center,
     VStack,
     HStack,
+    Flex,
     Button,
     Link,
     List,
     ListItem,
-    Heading
+    Heading,
+    Menu,
+    MenuButton,
+    MenuList,
+    MenuItem
 } from '@chakra-ui/react'
 import { ChevronRightIcon } from '@chakra-ui/icons'
 import { IoLogoGithub, IoLogoInstagram } from 'react-icons/io5'
@@ -38,34 +43,130 @@ const Index = () => {
                             raindate="January 23-24, 2027"
                         />
                     </AnimatedBox>
+                </Container>
 
-                    <AnimatedBox delay={0.15}>
-                        <Box mb={4}>
-                            <Box flexGrow={1}>
-                                <Center>
-                                    <Button
-                                        as={NextLink}
-                                        href="https://www.eventbrite.com/e/hackbi-x-tickets-1999722381474?dsrp_sid=2602b90e-82a8-436d-88db-b7469d621041&aff=ebdssbdestsearch"
+                <AnimatedBox delay={0.15}>
+                    <Box mb={4}>
+                        <Flex
+                            direction={{ base: 'column', md: 'row' }}
+                            align="center"
+                            justify="center"
+                            wrap="wrap"
+                            gap={{ base: 3, md: 6 }}
+                        >
+                            {/* Adult Volunteers (left on desktop) */}
+                            <Menu isLazy>
+                                <MenuButton
+                                    as={Button}
+                                    bg="cardinal"
+                                    size="lg"
+                                    px={6}
+                                    flexShrink={0}
+                                    minW={{ md: '230px' }}
+                                    order={{ base: 2, md: 1 }}
+                                    w={{ base: 'full', md: 'auto' }}
+                                >
+                                    <Flex align="center" justify="center" gap={2}>
+                                        Adult Volunteers
+                                        <ChevronRightIcon />
+                                    </Flex>
+                                </MenuButton>
+
+                                <MenuList zIndex={5}>
+                                    <MenuItem
+                                        as="a"
+                                        href="https://www.signupgenius.com/go/60B054DAAAA2CA6FF2-65598337-hack#/"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        rightIcon={<ChevronRightIcon />}
-                                        bg="cardinal"
-                                        size="lg"
                                     >
-                                        Register Here!
-                                    </Button>
-                                </Center>
-                            </Box>
+                                        Sign up as an Adult Volunteer
+                                    </MenuItem>
 
-                            <Box
+                                    <MenuItem
+                                        as="a"
+                                        href="https://www.signupgenius.com/go/60B054DAAAA2CA6FF2-65598553-hack#/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        Sign up as a Judge
+                                    </MenuItem>
+
+                                    <MenuItem
+                                        as="a"
+                                        href="https://www.signupgenius.com/go/60B054DAAAA2CA6FF2-65598641-hack#/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        Sign up as a Mentor
+                                    </MenuItem>
+                                </MenuList>
+                            </Menu>
+
+                            {/* Register Here (center on desktop, top on phones) */}
+                            <Button
+                                as={NextLink}
+                                href="https://www.eventbrite.com/e/hackbi-x-tickets-1999722381474?dsrp_sid=2602b90e-82a8-436d-88db-b7469d621041&aff=ebdssbdestsearch"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                rightIcon={<ChevronRightIcon />}
+                                bg="cardinal"
+                                size="lg"
+                                px={6}
                                 flexShrink={0}
-                                mt={{ base: 4, md: 0 }}
-                                ml={{ md: 6 }}
-                                textAlign="center"
-                            />
-                        </Box>
-                    </AnimatedBox>
-                </Container>
+                                minW={{ md: '230px' }}
+                                order={{ base: 1, md: 2 }}
+                                w={{ base: 'full', md: 'auto' }}
+                            >
+                                Register Here!
+                            </Button>
+
+                            {/* Required Forms (right on desktop) */}
+                            <Menu isLazy>
+                                <MenuButton
+                                    as={Button}
+                                    bg="cardinal"
+                                    size="lg"
+                                    px={6}
+                                    flexShrink={0}
+                                    minW={{ md: '230px' }}
+                                    order={3}
+                                    w={{ base: 'full', md: 'auto' }}
+                                >
+                                    <Flex align="center" justify="center" gap={2}>
+                                        Required Forms
+                                        <ChevronRightIcon />
+                                    </Flex>
+                                </MenuButton>
+
+                                <MenuList zIndex={5}>
+                                    <MenuItem
+                                        as="a"
+                                        href="/forms/guest-permission-form.pdf"
+                                        download
+                                    >
+                                        Guest Permission Form
+                                    </MenuItem>
+
+                                    <MenuItem
+                                        as="a"
+                                        href="/forms/cda-permission-for-emergency-care.pdf"
+                                        download
+                                    >
+                                        CDA Permission for Emergency Care
+                                    </MenuItem>
+
+                                    <MenuItem
+                                        as="a"
+                                        href="/forms/overnight-medication-authorization-form.pdf"
+                                        download
+                                    >
+                                        Overnight Medication Authorization Form
+                                    </MenuItem>
+                                </MenuList>
+                            </Menu>
+                        </Flex>
+                    </Box>
+                </AnimatedBox>
 
                 <AnimatedBox delay={0.2}>
                     <Heading as="h3" variant="section-title">
