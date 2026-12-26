@@ -141,16 +141,18 @@ const Index = () => {
                                 <MenuList zIndex={5}>
                                     <MenuItem
                                         as="a"
-                                        href="/forms/guest-permission-form.pdf"
-                                        download
+                                        href="/images/forms/guest-permission-form.pdf"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                     >
                                         Guest Permission Form
                                     </MenuItem>
 
                                     <MenuItem
                                         as="a"
-                                        href="/forms/cda-permission-for-emergency-care.pdf"
-                                        download
+                                        href="/images/forms/cda-permission-for-emergency-care.pdf"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                     >
                                         CDA Permission for Emergency Care
                                     </MenuItem>
@@ -158,7 +160,8 @@ const Index = () => {
                                     <MenuItem
                                         as="a"
                                         href="/forms/overnight-medication-authorization-form.pdf"
-                                        download
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                     >
                                         Overnight Medication Authorization Form
                                     </MenuItem>
